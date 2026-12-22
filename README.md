@@ -6,7 +6,7 @@
   <p>
     <a href="https://github.com/Khalilzhang0825/zshSnap/releases/latest"><strong>⬇️ 前往最新正式版下载（Releases）</strong></a>
     &nbsp;·&nbsp;
-    <a href="https://github.com/Khalilzhang0825/zshSnap/releases/latest/download/zshSnap-v1.0.0.dmg"><strong>📦 直接下载 v1.0.0 (.dmg)</strong></a>
+    <a href="https://github.com/Khalilzhang0825/zshSnap/releases/latest/download/zshSnap-v1.0.1.dmg"><strong>📦 直接下载 v1.0.1 (.dmg)</strong></a>
   </p>
 </div>
 
@@ -14,7 +14,7 @@
 
 ## 安装与首次打开（30 秒搞定）
 
-1. 点击上方链接下载 `zshSnap-v1.0.0.dmg`，双击打开镜像。
+1. 点击上方链接下载 `zshSnap-v1.0.1.dmg`，双击打开镜像。
 2. 将 **`zshSnap.app`** 拖入右侧的 **`Applications`（应用程序）** 文件夹。
 3. 从「应用程序」启动 `zshSnap`：
 
