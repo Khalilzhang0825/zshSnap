@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>zshSnap — 轻量、顺手的原生 macOS 菜单栏截图工具</title>
+  <meta name="description" content="为 macOS 14+ 与 Apple Silicon 打造的纯原生 Swift 菜单栏截图工具：窗口与子面板吸附、微信风格 8 工具矢量标注、双向滚动长截图、全功能长图编辑器与悬浮贴图。" />
+  <meta property="og:title" content="zshSnap — 原生 macOS 菜单栏截图工具" />
+  <meta property="og:description" content="极速选区、8 工具矢量标注、双向手动长截图与跨应用悬浮贴图，免费且 100% 本地离线。" />
+  <meta property="og:image" content="assets/app-icon.png" />
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="scroll-bar" data-scroll-progress aria-hidden="true"></div>
+
+  <header>
+    <div class="nav-in">
+      <a class="brand" href="#"><img src="assets/app-icon.png" alt="zshSnap 图标" />zshSnap</a>
+      <nav class="nav-mid" aria-label="主导航">
+        <a href="#story">交互演进</a>
+        <a href="#craft">原生细节</a>
+        <a href="#install">30 秒安装</a>
+      </nav>
+      <div class="nav-right">
+        <a class="btn btn-outline btn-sm" data-github-btn data-magnetic href="https://github.com/Khalilzhang0825/zshSnap" target="_blank" rel="noopener noreferrer">
+          <svg class="star-ico" width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          Star <span class="star-count" data-star-count hidden></span>
+        </a>
+        <a class="btn btn-gloss btn-sm" data-download-btn data-magnetic href="https://github.com/Khalilzhang0825/zshSnap/releases/latest/download/zshSnap-v1.0.3.dmg">下载 <span data-version-text>v1.0.3</span></a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. Hero + 3D Scroll-Unfolding Launch Film Theater -->
+    <section class="hero wrap">
+      <div class="hero-copy" data-hero-copy>
+        <div class="hero-app-row">
+          <img src="assets/app-icon.png" alt="" />
+          <span>原生 Swift · macOS 14+ · Apple Silicon · 免费</span>
+        </div>
+        <h1>为挑剔的 Mac 用户，<br />重新打磨截屏。</h1>
+        <p class="hero-lead">安静驻留菜单栏，按下快捷键一瞬冻结画面。微信风格的 8 工具矢量标注、双向手动滚动长截图与置顶贴图，优雅得像系统原生作品。</p>
+
+        <div class="cta-group">
+          <span class="halo-wrap">
+            <a class="btn btn-gloss" data-download-btn data-magnetic href="https://github.com/Khalilzhang0825/zshSnap/releases/latest/download/zshSnap-v1.0.3.dmg">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg>
+              免费下载 macOS 版 (<span data-version-text>v1.0.3</span>)
+            </a>
+          </span>
+          <a class="btn btn-outline" data-github-btn data-magnetic href="https://github.com/Khalilzhang0825/zshSnap" target="_blank" rel="noopener noreferrer">
+            <svg class="star-ico" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            在 GitHub 点亮 Star <span class="star-count" data-star-count hidden></span>
+          </a>
+        </div>
+
+        <button class="shutter-trigger" data-shutter-trigger type="button" title="点击体验光学快门并进入交互演进">
+          <span class="keycap">⌃</span><span class="keycap">⌘</span><span class="keycap">A</span>
+          <span>点按模拟快门呼出 · 或向下滚动观看 3D 剧场展开</span>
+        </button>
+      </div>
+
+      <div class="unfold-stage" data-hero-unfold data-hero-film>
+        <div class="film-top">
+          <span class="film-badge"><span class="film-dot"></span>官方产品宣传短片 · 28 秒完整演示</span>
+          <span class="f-time" data-film-time>00:00 / 00:28</span>
+        </div>
+        <div class="film-view">
+          <video data-film-video src="assets/launch-film.mp4" poster="assets/launch-film-poster.jpg" playsinline muted loop autoplay preload="metadata"></video>
+        </div>
+        <div class="film-bar">
+          <button class="f-btn" data-film-play type="button">❚❚ 暂停</button>
+          <div class="f-track" data-film-track role="slider" aria-label="短片播放进度"><div class="f-fill" data-film-fill></div></div>
+          <button class="f-btn" data-film-mute type="button">开启配乐</button>
+        </div>
+        <div class="film-chapters">
+          <button class="f-chap is-active" data-film-chapter="0" type="button">01 选区吸附</button>
+          <button class="f-chap" data-film-chapter="9.2" type="button">02 8 工具标注</button>
+          <button class="f-chap" data-film-chapter="14.8" type="button">03 双向长截图</button>
+          <button class="f-chap" data-film-chapter="19.9" type="button">04 悬浮贴图</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Scroll-Scrubbed Kinetic Editorial Manifesto -->
+    <section class="manifesto-sec wrap">
+      <p class="manifesto" data-scrub-text>截屏不该弹出厚重窗口，也不该索要满屏隐私权限。按下快捷键，选区、打码、滚长图、贴在桌面上——三秒完成，然后彻底消失。</p>
+    </section>
+
+    <!-- 3. 300vh Sticky Scrollytelling with Real Rendered Cinetic HD Clips -->
+    <section class="story-section" id="story" data-scrollytelling>
+      <div class="story-sticky">
+        <div class="story-rail">
+          <div class="story-kicker">核心功能一览 · 滚动或点击切换</div>
+
+          <div class="story-step is-active" data-story-step="0">
+            <span class="step-pill" style="background:var(--label-peach);color:#7a4f00;">01 选区与吸附</span>
+            <h3>极速选区、吸附与放大镜</h3>
+            <div class="feat-tags">
+              <span>整窗 / 子面板吸附</span>
+              <span>像素放大镜取色</span>
+              <span>延时 3s / 5s</span>
+            </div>
+          </div>
+
+          <div class="story-step" data-story-step="1">
+            <span class="step-pill" style="background:var(--label-sky);color:#0c4a6e;">02 8 种矢量标注</span>
+            <h3>微信风格全矢量标绘与打码</h3>
+            <div class="feat-tags">
+              <span>矩形 / 椭圆 / 箭头</span>
+              <span>画笔 / 荧光笔 / 文字</span>
+              <span>自增序号 / 马赛克</span>
+            </div>
+          </div>
+
+          <div class="story-step" data-story-step="2">
+            <span class="step-pill" style="background:var(--label-mint);color:#065f46;">03 双向滚动长图</span>
+            <h3>手动滚轮拼接 + 长图编辑器</h3>
+            <div class="feat-tags">
+              <span>双向回滚纠错</span>
+              <span>右侧实时预览条</span>
+              <span>裁切与全 8 工具标注</span>
+            </div>
+          </div>
+
+          <div class="story-step" data-story-step="3">
+            <span class="step-pill" style="background:var(--label-lilac);color:#5b21b6;">04 悬浮贴图 Pin</span>
+            <h3>跨应用置顶对照，用完即关</h3>
+            <div class="feat-tags">
+              <span>始终置顶浮窗</span>
+              <span>滚轮缩放 / 透明</span>
+              <span>一键关闭全部贴图</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="story-stage-card">
+          <div class="story-stage-head">
+            <div class="stage-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+            <span class="stage-live-title" data-story-live-title>01 · 极速选区、吸附与放大镜</span>
+            <span class="stage-live-badge">高清实景动画</span>
+          </div>
+          <div class="story-video-box">
+            <video class="story-clip is-active" data-story-clip="0" src="assets/clip-snap.mp4" playsinline muted loop autoplay preload="metadata"></video>
+            <video class="story-clip" data-story-clip="1" src="assets/clip-annotate.mp4" playsinline muted loop preload="metadata"></video>
+            <video class="story-clip" data-story-clip="2" src="assets/clip-scroll.mp4" playsinline muted loop preload="metadata"></video>
+            <video class="story-clip" data-story-clip="3" src="assets/clip-pin.mp4" playsinline muted loop preload="metadata"></video>
+          </div>
+          <div class="story-meter-track"><div class="story-meter-fill" data-story-meter></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Interactive Dual-Pin Sandbox + Shortcut Conflict Simulator + Hairline Specs -->
+    <section class="bento-sec wrap" id="craft">
+      <div class="bento-head">
+        <h2>像原生 Mac 工具一样，<br />安静却无比趁手。</h2>
+        <p style="max-width:380px;color:var(--ink-soft);font-size:15.5px;">这两张卡片都可以直接上手玩：左边试双贴图物理拖拽，右边试微信快捷键一键防冲突。</p>
+      </div>
+
+      <div class="bento-grid">
+        <div class="bento-card" data-parallax="-14">
+          <div class="sandbox-head-row">
+            <span class="step-pill" style="background:var(--label-peach);color:#7a4f00;margin:0;">实操沙盒 · 拖一拖试试</span>
+            <button class="mini-action" data-pin-toggle-all type="button">关闭全部贴图 (2)</button>
+          </div>
+          <h3>多张悬浮贴图，带物理惯性</h3>
+          <p>点击任意一张置顶到最前，按住自由甩动、滚轮缩放、滑块调透明度；随时一键关闭全部贴图。</p>
+          <div class="pin-sandbox" data-pin-sandbox>
+            <div class="pin-empty">已一键关闭全部贴图 · 点击右上角恢复</div>
+            <div class="pin-obj" data-pin-obj>
+              <div class="pin-obj-head"><span>● Pin 1 · 设计色值</span><span data-pin-scale>100%</span></div>
+              <div class="pin-obj-body">Midnight: #141D33<br />Sunlit: #F7BD2F<br />按住甩动 · 滚轮缩放</div>
+              <div class="pin-obj-ctrl"><span>透明</span><input type="range" min="0.35" max="1" step="0.05" value="1" data-pin-alpha aria-label="贴图 1 透明度" /></div>
+            </div>
+            <div class="pin-obj is-secondary" data-pin-obj>
+              <div class="pin-obj-head"><span>● Pin 2 · 接口返回</span><span data-pin-scale>100%</span></div>
+              <div class="pin-obj-body">200 OK · 14ms<br />x-request-id: 94a2</div>
+              <div class="pin-obj-ctrl"><span>透明</span><input type="range" min="0.35" max="1" step="0.05" value="1" data-pin-alpha aria-label="贴图 2 透明度" /></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bento-card bento-midnight" data-parallax="16">
+          <span class="step-pill" style="background:rgba(247,189,47,0.2);color:#ffd98c;">全快捷键自定义</span>
+          <h3>20 项键位与微信/QQ 防冲突</h3>
+          <p>自动检测微信与 QQ 运行状态，在菜单栏和新手引导中一键避让，不再互相抢占快捷键。</p>
+
+          <div class="conflict-sim" data-conflict-sim>
+            <div class="conflict-status">
+              <span data-conflict-desc>微信默认占用 ⌃⌘A 截屏</span>
+              <span class="conflict-badge" data-conflict-badge>检测到微信运行</span>
+            </div>
+            <button class="sim-toggle" data-conflict-btn type="button">一键改用 ⌥⇧A 避让冲突</button>
+          </div>
+
+          <div class="hotkey-list">
+            <div class="hk-row"><span>开始截屏</span><span style="color:#ffd98c;" data-active-capture-key>⌃ ⌘ A</span></div>
+            <div class="hk-row"><span>快速保存</span><span style="color:#b9e8de;">⌘ S</span></div>
+            <div class="hk-row"><span>创建悬浮贴图</span><span style="color:#fc7a9b;">⌘ T</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hairline-grid">
+        <div class="hg-cell">
+          <h4>默认零「辅助功能」权限</h4>
+          <p>核心截屏、矢量标注、滚动长图与贴图仅需系统屏幕录制权限；只有主动开启「子面板吸附」时才按需提示授权。</p>
+        </div>
+        <div class="hg-cell">
+          <h4>纯原生 Swift + ScreenCaptureKit</h4>
+          <p>告别 Electron 内存占用，极速唤醒并冻结多显示器画面，高刷新率 ProMotion 屏幕同样丝滑跟手。</p>
+        </div>
+        <div class="hg-cell">
+          <h4>100% 本地离线零埋点</h4>
+          <p>无账号、不联网上传、无第三方统计与 Cookie 弹窗，你的每一张截图都只留在自己的 Mac 上。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. 30-Second Installation & First-Launch Gatekeeper Guide -->
+    <section class="install-band" id="install">
+      <div class="wrap">
+        <h2 style="font-family:var(--serif);font-size:clamp(30px,4vw,42px);font-weight:500;margin-bottom:8px;">30 秒安装与首次打开放行</h2>
+        <p style="color:var(--ink-soft);font-size:15.5px;">免费个人签名分发首次打开会被 macOS 安全拦截一次，按下方任意方式放行即可永久双击直开。</p>
+        <div class="install-grid">
+          <div class="in-card" data-install-guide>
+            <h4>方式一：系统设置点击「仍要打开」（推荐）</h4>
+            <p>下载 <code data-dmg-name>zshSnap-v1.0.3.dmg</code> 并打开，将 <strong>zshSnap.app</strong> 拖入 <strong>Applications</strong>。首次双击看到提示点「好」（不要移到废纸篓），随后打开 <strong>系统设置 → 隐私与安全性</strong>，在底部点击 <strong>仍要打开</strong> 即可。</p>
+          </div>
+          <div class="in-card">
+            <h4>方式二：终端一行命令兜底</h4>
+            <p>如果提示「已损坏」或底部没有出现「仍要打开」按钮，在终端粘贴执行一次即可清除下载隔离标记：</p>
+            <div class="cmd">
+              <span>xattr -cr /Applications/zshSnap.app</span>
+              <button class="copy-btn" data-copy-cmd="xattr -cr /Applications/zshSnap.app" type="button">复制命令</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer CTA -->
+    <footer>
+      <div class="wrap">
+        <h2>下载 zshSnap，顺手点颗 Star。</h2>
+        <p class="foot-sub">免费使用。如果它让你的 Mac 日常更顺手，欢迎去 GitHub 点亮 Star 鼓励作者持续打磨。</p>
+        <div class="cta-group">
+          <span class="halo-wrap">
+            <a class="btn btn-gloss" data-download-btn data-magnetic href="https://github.com/Khalilzhang0825/zshSnap/releases/latest/download/zshSnap-v1.0.3.dmg">免费下载 <span data-version-text>v1.0.3</span> (.dmg)</a>
+          </span>
+          <a class="btn btn-outline" data-github-btn data-magnetic href="https://github.com/Khalilzhang0825/zshSnap" target="_blank" rel="noopener noreferrer">
+            <svg class="star-ico" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            在 GitHub 点亮 Star <span class="star-count" data-star-count hidden></span>
+          </a>
+        </div>
+        <div class="foot-links">
+          <span>macOS 14.0+ · Apple Silicon</span>
+          <a data-releases-link href="https://github.com/Khalilzhang0825/zshSnap/releases/latest" target="_blank" rel="noopener noreferrer">Releases &amp; SHA-256</a>
+          <a data-issues-link href="https://github.com/Khalilzhang0825/zshSnap/issues" target="_blank" rel="noopener noreferrer">问题反馈 (Issues)</a>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Non-intrusive Frosted macOS Download Helper Toast -->
+  <aside class="dl-toast" data-dl-toast role="status" aria-live="polite">
+    <div class="dl-toast-head">
+      <span>正在下载 <span data-dmg-name>zshSnap-v1.0.3.dmg</span></span>
+      <button class="dl-toast-close" data-dl-toast-close type="button" aria-label="关闭提示">×</button>
+    </div>
+    <p>拖入「应用程序」后首次打开若遇系统拦截，点系统设置「仍要打开」或复制下方命令放行一次即可。</p>
+    <div class="dl-toast-actions">
+      <a class="mini-action" href="#install" style="text-decoration:none;">查看放行指引</a>
+      <button class="mini-action" data-copy-cmd="xattr -cr /Applications/zshSnap.app" type="button">复制 xattr 命令</button>
+    </div>
+  </aside>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "version": "1.0.3",
+  "tag": "v1.0.3",
+  "repo": "Khalilzhang0825/zshSnap",
+  "dmgFilename": "zshSnap-v1.0.3.dmg",
+  "dmgUrl": "https://github.com/Khalilzhang0825/zshSnap/releases/latest/download/zshSnap-v1.0.3.dmg",
+  "releasesUrl": "https://github.com/Khalilzhang0825/zshSnap/releases/latest",
+  "issuesUrl": "https://github.com/Khalilzhang0825/zshSnap/issues",
+  "promoVideo": "assets/launch-film.mp4"
+}
