@@ -4,6 +4,8 @@
   <p><strong>轻量、顺手的原生 macOS 菜单栏截图工具</strong></p>
   <p>快速选区与窗口吸附 · 微信风格 8 工具矢量标注 · 双向长截图与全功能长图编辑 · 悬浮贴图 · 全快捷键自定义</p>
   <p>
+    <a href="https://khalilzhang0825.github.io/zshSnap/"><strong>🌐 访问产品主页（在线预览与下载）</strong></a>
+    &nbsp;·&nbsp;
     <a href="https://github.com/Khalilzhang0825/zshSnap/releases/latest"><strong>⬇️ 前往最新正式版下载（Releases）</strong></a>
     &nbsp;·&nbsp;
     <a href="https://github.com/Khalilzhang0825/zshSnap/releases/latest/download/zshSnap-v1.0.2.dmg"><strong>📦 直接下载 v1.0.2 (.dmg)</strong></a>
